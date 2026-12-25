@@ -165,18 +165,19 @@ var phHero=document.querySelector(".ph-hero"),
     phGrade=document.querySelector(".ph-grade");
 function sstep(a,b,x){
   var t=Math.min(1,Math.max(0,(x-a)/(b-a)));
-  return t*t*(3-2*t);
+  return t*t*t*(t*(t*6-15)+10); /* quintic smootherstep: zero slope at both ends */
 }
 function setPh(el,opacity,transform){
   if(!el)return;
-  el.style.opacity=opacity.toFixed(3);
-  el.style.visibility=opacity>0.01?"visible":"hidden";
-  el.style.transform=transform;
+  var o=Math.round(opacity*1000)/1000;
+  if(el._phO!==o){el._phO=o;el.style.opacity=o;
+    el.style.visibility=o>0.002?"visible":"hidden";}
+  if(el._phT!==transform){el._phT=transform;el.style.transform=transform;}
 }
 function updatePhotos(prog){
   if(!phHero)return;
-  var flyIn=sstep(0.20,0.36,prog);          /* hero -> flying */
-  var redIn=sstep(0.56,0.72,prog);          /* flying -> red finale */
+  var flyIn=sstep(0.14,0.42,prog);          /* hero -> flying */
+  var redIn=sstep(0.50,0.78,prog);          /* flying -> red finale */
   var oHero=(1-flyIn)*0.98;
   var oFly=flyIn*(1-redIn)*0.94;
   var oRed=redIn*0.95;
@@ -456,13 +457,14 @@ function frame(now){
   time+=dt/1000;
   /* buttery smoothing toward targets — the anti-shake core */
   var prevScroll=scrollCur;
-  scrollCur+=(scrollTarget-scrollCur)*0.065;
-  progCur+=(progTarget-progCur)*0.065;
+  var kScroll=1-Math.exp(-dt/190),kProg=1-Math.exp(-dt/260);
+  scrollCur+=(scrollTarget-scrollCur)*kScroll;
+  progCur+=(progTarget-progCur)*kProg;
   if(Math.abs(scrollTarget-scrollCur)<0.05)scrollCur=scrollTarget;
   if(Math.abs(progTarget-progCur)<0.0004)progCur=progTarget;
   vel+=(((scrollCur-prevScroll)/Math.max(dt,1)*16.7)-vel)*0.08;
-  mouseX+=(mouseTX-mouseX)*0.045;
-  mouseY+=(mouseTY-mouseY)*0.045;
+  mouseX+=(mouseTX-mouseX)*(1-Math.exp(-dt/240));
+  mouseY+=(mouseTY-mouseY)*(1-Math.exp(-dt/240));
   for(var i=0;i<3;i++)for(var j=0;j<3;j++)
     cols[i][j]+=(colsT[i][j]-cols[i][j])*0.06;
   for(var ai2=0;ai2<3;ai2++)ambCur[ai2]+=(ambT[ai2]-ambCur[ai2])*0.035;

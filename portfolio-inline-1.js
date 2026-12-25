@@ -73,10 +73,10 @@ function miniCard(parent,kind,title,text,chips){var c=el("div","mini-card");
 c.appendChild(el("p","kind",kind));c.appendChild(el("h4",null,title));c.appendChild(el("p",null,text));
 if(chips)c.appendChild(chipRow(chips));parent.appendChild(c);return c;}
 function projectsCard(card){
-miniCard(card,"Android App · Featured","ReelVault","Save Instagram reels with automatic Gemini AI analysis — what the video tells, all points, exact links, screenshots and an organised library. Separate library per user, cloud sync, 36 MB APK, submitted to Orion Store.",["GEMINI AI","CLERK","APPWRITE"]);
-miniCard(card,"Android App","Push-Up Coach","Camera-based tracker that counts correct reps through body coordination points, with voice corrections, records and a full workout report.",["ANDROID","CAMERA TRACKING","VOICE FEEDBACK"]);
+miniCard(card,"Android App · Featured","ReelVault","Never lose a useful reel again. Paste a link — ReelVault analyses it automatically and saves all points, exact links and screenshots in an organised library. Separate library for every user, with cloud sync and email reminders.",["GEMINI AI","CLERK","APPWRITE"]);
+miniCard(card,"Android App","Push-Up Coach","Counts correct push-up reps and corrects form with voice feedback. Records and reports included.",["ANDROID","CAMERA TRACKING","VOICE FEEDBACK"]);
 miniCard(card,"Internship Work","PetroByte","Production ReactJS interfaces at BeanByte Softwares, Jaipur — RESTful APIs via Axios, with DTOs and validation schemas.",["REACTJS","AXIOS","REST APIs"]);
-miniCard(card,"Open Source · Learning","Social App Lab","Clean-room study of how a large social app behaves, then building an original open-source version from scratch, phase by phase.",["SYSTEM DESIGN","OPEN SOURCE"]);
+miniCard(card,"Open Source · Learning","Social App Lab","Clean-room study of a large social app. Building an original open-source version, phase by phase.",["SYSTEM DESIGN","OPEN SOURCE"]);
 var acts=el("div","gen-actions");
 acts.appendChild(linkBtn("ReelVault APK v1.0.0 ↗","https://github.com/ankitkumartakhar02/reelvault-releases/releases/tag/v1.0.0",true));
 acts.appendChild(askBtn("See his skills","What are his skills?"));card.appendChild(acts);}
@@ -131,12 +131,12 @@ var PROJECTS=[
 {name:"Social App Lab",kind:"Open Source · Learning",cat:"lab",stack:"System design · Clean-room build",status:"In progress · Phase 1 blueprint"}];
 var SKILLS6=[["ReactJS",88],["JavaScript",85],["HTML5 · CSS3",90],["REST APIs · Axios",84],["Android Apps",76],["Git & GitHub",82]];
 var FAQS=[
-["What is Ankit studying?","B.Tech in Computer Science and Engineering at Government Engineering College, Bharatpur, Rajasthan — with a builder's mindset: classroom concepts applied to internships, apps and open-source learning projects."],
-["What did he do at BeanByte?","A 45-day Frontend SDE internship (20 May – 18 July 2026) at BeanByte Softwares, Jaipur, building ReactJS interfaces for the PetroByte project and integrating RESTful APIs with Axios, DTOs and validation schemas."],
-["What is ReelVault?","His featured Android app: save Instagram reels and get automatic Gemini AI analysis — what the video tells, what it is used for, all points, exact project links and screenshots, organised into library sections. Separate library for every user, cloud sync, email reminders, 36 MB APK released publicly and submitted to Orion Store (review pending)."],
-["What is Push-Up Coach?","His own camera-based Android app: it tracks body coordination points, counts correct-form push-up reps, gives voice corrections, and keeps records with a full workout report. Tested on a real phone and shared as an installable APK."],
+["What is Ankit studying?","B.Tech CSE at Government Engineering College, Bharatpur. He learns by building real products."],
+["What did he do at BeanByte?","45-day Frontend SDE internship at BeanByte Softwares, Jaipur. Built ReactJS interfaces for PetroByte; integrated REST APIs with Axios."],
+["What is ReelVault?","Never lose a useful reel again. Paste a link — ReelVault analyses it automatically and saves all points, exact links and screenshots in an organised library. Separate library for every user, with cloud sync and email reminders. APK v1.0.0 · Submitted to Orion Store."],
+["What is Push-Up Coach?","Camera-based Android app that counts correct push-up reps and corrects form with voice feedback. Tested on a real phone."],
 ["Is he open to opportunities?","Yes — frontend internships, projects, or a good tech conversation. His code and projects live on GitHub."],
-["How can I work with him?","Use the hire-brief form in the Explore section to draft a ready-to-send message, or reach him through GitHub. He is open to frontend internships and projects."]];
+["How can I work with him?","Use the hire-brief form above, or reach him on GitHub. Open to frontend internships and projects."]];
 function stageBtn(label,intent,primary){var b=el("button","gen-btn"+(primary?" primary":""),label);b.type="button";
 b.addEventListener("click",function(){renderStage(intent,true);});return b;}
 function makeTable(headers,rows,compact,cats){var table=el("table","gen-table"+(compact?" compact":""));
@@ -233,7 +233,7 @@ timeline:{label:"TIMELINE",title:"Experience & education",sub:"The road so far �
 spec:["{",'  "component": "Timeline",','  "items": ["BeanByte internship", "ReelVault", "Push-Up Coach", "B.Tech CSE"],','  "children": ["ActionBar"]',"}"].join("\n")},
 faq:{label:"FAQ ACCORDION",title:"Frequently asked questions",sub:"Tap a question to expand it.",build:buildFaq,
 spec:["{",'  "component": "Accordion",','  "items": "faqs[5]",','  "props": { "firstOpen": true },','  "children": ["ActionBar"]',"}"].join("\n")},
-brief:{label:"HIRE BRIEF",title:"Build your hire brief",sub:"Pick what you need — the form generates a ready-to-send message. Nothing is submitted anywhere; you copy it and send it your way.",build:buildBrief,
+brief:{label:"HIRE BRIEF",title:"Build your hire brief",sub:"Pick what you need. The form drafts a message you can copy and send.",build:buildBrief,
 spec:["{",'  "component": "BriefForm",','  "fields": ["need:Select", "timeline:Select", "details:Textarea"],','  "onGenerate": "BriefCard + CopyButton + GitHubLink"',"}"].join("\n")},
 menu:{label:"EXPLORE",title:"Explore my work",sub:"Try one of these views:",build:buildMenu,
 spec:["{",'  "component": "PromptMenu",','  "children": ["Dashboard", "ComparisonTable", "BarChart", "Timeline", "Accordion", "BriefForm"]',"}"].join("\n")}};
@@ -310,7 +310,7 @@ var acts=el("div","gen-actions");acts.appendChild(askBtn("Contact him","How can 
 function whyCard(card){
 miniCard(card,"Shipped, not just studied","A real product on real phones","ReelVault was built end to end — AI analysis, login, cloud sync, email reminders — tested on a device, released as a public APK and submitted to Orion Store.",null);
 miniCard(card,"Production experience","Internship at BeanByte, Jaipur","45 days building ReactJS interfaces for PetroByte and integrating RESTful APIs with Axios, DTOs and validation.",null);
-miniCard(card,"Builder's mindset","Learns by building","From a clean-room social app lab to everyday-problem products for India — he understands how great apps work under the hood.",null);
+miniCard(card,"Builder's mindset","Learns by building","He builds products for everyday problems in India — and studies how great apps work underneath.",null);
 var acts=el("div","gen-actions");acts.appendChild(askBtn("Contact him","How can I contact him?",true));
 acts.appendChild(askBtn("See projects","What are his projects?"));card.appendChild(acts);}
 function roadmapCard(card){
@@ -340,7 +340,7 @@ genCard("TIMELINE","Experience & education","The road so far — industry traini
 else if(/contact|hire|reach|github|email|talk|opportunit/.test(s)){
 genCard("CONTACT","Let's build something great","One tap to his GitHub — or inspect the projects first.",contactCard,"He is open to frontend opportunities, sir. GitHub button ready on the card.","contact");}
 else if(/who|about|ankit|himself|background|profile/.test(s)){
-genCard("PROFILE","Ankit Kumar — Frontend Developer","B.Tech CSE student at Government Engineering College, Bharatpur. Student by day, builder by obsession.",profileCard,"Ankit Kumar: B.Tech CSE student at GEC Bharatpur, frontend developer, builder of ReelVault and Push-Up Coach.","about");}
+genCard("PROFILE","Ankit Kumar — Frontend Developer","B.Tech CSE student at GEC Bharatpur. Student. Developer. Builder.",profileCard,"Ankit Kumar: B.Tech CSE student at GEC Bharatpur, frontend developer, builder of ReelVault and Push-Up Coach.","about");}
 else if(/service|help|offer|do for|freelance/.test(s)){
 genCard("SERVICES","How he can help","Three services, ready when you are.",servicesCard,"Three services on offer, sir: React web interfaces, API-connected frontends, and app prototypes that ship.","services");}
 else if(/hello|hi|hey|namaste/.test(s)){

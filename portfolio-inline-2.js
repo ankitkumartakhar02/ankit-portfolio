@@ -96,10 +96,10 @@ function resize(){
   /* Crisp up to 2x DPR, backing store capped at 3200px wide so a 4K
      display stays sharp without a full 7680px canvas to repaint. */
   W=window.innerWidth;H=window.innerHeight;mobile=W<640;
-  var dpr=Math.min(window.devicePixelRatio||1,2,3200/Math.max(W,1));
+  var dpr=Math.min(window.devicePixelRatio||1,1.25,1600/Math.max(W,1));
   canvas.width=Math.round(W*dpr);canvas.height=Math.round(H*dpr);
   ctx.setTransform(dpr,0,0,dpr,0,0);
-  var n=mobile?54:Math.min(110,Math.round(W*H/15000));
+  var n=mobile?26:Math.min(55,Math.round(W*H/30000));
   particles=[];
   for(var i=0;i<n;i++){
     var far=i%5<2; /* depth layers: far = soft/slow, near = sharp/fast */

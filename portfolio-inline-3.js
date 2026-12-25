@@ -86,7 +86,7 @@ else{
     function resize(){
       /* soft haze needs less resolution than the HUD; cap backing at
          2560px wide so 4K stays rich without a huge fragment load */
-      var scale=Math.min(window.devicePixelRatio||1,1.5,2560/Math.max(window.innerWidth,1));
+      var scale=Math.min(window.devicePixelRatio||1,0.75,1280/Math.max(window.innerWidth,1));
       canvas.width=Math.max(2,Math.round(window.innerWidth*scale));
       canvas.height=Math.max(2,Math.round(window.innerHeight*scale));
       gl.viewport(0,0,canvas.width,canvas.height);
@@ -111,7 +111,7 @@ else{
     }
     function loop(now){
       if(document.hidden){running=false;return;}
-      if(now-lastDraw>=33){lastDraw=now;draw((now-start)/1000);}
+      if(now-lastDraw>=42){lastDraw=now;draw((now-start)/1000);}
       requestAnimationFrame(loop);
     }
     function kick(){
